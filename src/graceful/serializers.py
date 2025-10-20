@@ -67,12 +67,9 @@ class MetaSerializer(type):
 
     def __new__(mcs, name, bases, namespace):
         """Create new class object instance and alter its namespace."""
-        namespace[mcs._fields_storage_key] = mcs._get_fields(bases, namespace)
-        return super().__new__(
-            # note: there is no need preserve order in namespace anymore so
-            # we convert it explicitly to dict
-            mcs, name, bases, dict(namespace)
-        )
+        fields = mcs._get_fields(bases, namespace)
+        namespace[mcs._fields_storage_key] = fields
+        return super().__new__(mcs, name, bases, namespace)
 
 
 class BaseSerializer(metaclass=MetaSerializer):
