@@ -117,21 +117,6 @@ class BaseSerializer(metaclass=MetaSerializer):
         """
         representation = {}
 
-        for name, field in self.fields.items():
-            # note fields do not know their names in source representation
-            # but may know what attribute they target from source object
-            attribute = self.get_attribute(obj, field.source or name)
-
-            if attribute is None:
-                # Skip none attributes so fields do not have to deal with them
-                representation[name] = [] if field.many else None
-            elif field.many:
-                representation[name] = [
-                    field.to_representation(item) for item in attribute
-                ]
-            else:
-                representation[name] = field.to_representation(attribute)
-
         return representation
 
     def from_representation(self, representation):
